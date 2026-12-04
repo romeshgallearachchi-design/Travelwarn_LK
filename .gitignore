@@ -1,0 +1,21 @@
+# Environment and private configuration
+.env
+.env.*
+!.env.example
+config.local.php
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+
+# Database backups containing actual data
+database_backup.sql
