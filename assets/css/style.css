@@ -1,0 +1,29 @@
+:root {
+    --tw-blue: #003b95;
+    --tw-blue-light: #006ce4;
+    --tw-bg: #f5f7fa;
+    --bs-primary: #006ce4;
+    --bs-primary-rgb: 0, 108, 228;
+    --bs-link-color: #006ce4;
+    --bs-link-hover-color: #003b95;
+    --bs-body-font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+body { background: var(--tw-bg); }
+
+.tw-navbar { background: var(--tw-blue); }
+
+.btn-primary {
+    --bs-btn-bg: #006ce4;
+    --bs-btn-border-color: #006ce4;
+    --bs-btn-hover-bg: #003b95;
+    --bs-btn-hover-border-color: #003b95;
+    --bs-btn-active-bg: #003b95;
+    --bs-btn-active-border-color: #003b95;
+    --bs-btn-disabled-bg: #006ce4;
+    --bs-btn-disabled-border-color: #006ce4;
+}
+
+.card { border: 1px solid #e0e6ed; border-radius: 8px; }
+.login-box { max-width: 420px; margin: 2rem auto; }
+.stat-number { font-size: 2rem; font-weight: 700; color: var(--tw-blue); }
+.tw-footer { background: var(--tw-blue); color: #cfd9ea; }

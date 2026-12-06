@@ -1,21 +1,26 @@
-# Environment and private configuration
+# Local configuration and credentials
+/config/config.php
 .env
 .env.*
-!.env.example
-config.local.php
 
-# Logs and temporary files
-*.log
-tmp/
-temp/
+# Uploaded accommodation photos
+/uploads/properties/*
+!/uploads/properties/.gitkeep
 
-# Operating system files
+# Trained AI model files
+/ai/model/*
+!/ai/model/.gitkeep
+
+# Temporary testing files
+/test_db.php
+
+# Python generated files
+_pycache_/
+*.py[cod]
+.venv/
+venv/
+
+# IDE and operating system files
+.vscode/
 .DS_Store
 Thumbs.db
-desktop.ini
-
-# Editor settings
-.vscode/
-
-# Database backups containing actual data
-database_backup.sql
