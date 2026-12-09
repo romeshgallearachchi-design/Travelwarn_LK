@@ -44,7 +44,7 @@ function db_count($pdo, $sql, $params = []) {
 // Saves a notification
 function add_notification($pdo, $user_id, $message, $link = null) {
     $st = $pdo->prepare('INSERT INTO notifications (user_id, message, link) VALUES (?, ?, ?)');
-    $st->execute([$user_id, $message, $link]);
+    $st->execute([$user_id, mb_substr($message, 0, 250), $link]);
 }
 
 
