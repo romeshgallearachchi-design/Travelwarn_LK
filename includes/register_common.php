@@ -70,7 +70,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $new_id = (int)$pdo->lastInsertId();
             add_notification($pdo, $new_id, 'Welcome to TravelWarn LK. Your account has been created.');
             set_flash('success', 'Registration successful. Please log in.');
-            redirect('login.php');
+            $next = safe_next($_GET['next'] ?? '');
+            redirect('login.php' . ($next !== '' ? '?next=' . urlencode($next) : ''));
         } catch (PDOException $ex) {
             if ($ex->getCode() === '23000') {
                 $errors['email'] = 'This email is already registered. Try logging in.';

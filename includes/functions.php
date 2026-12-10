@@ -91,3 +91,11 @@ function delete_image_file($path) {
     $base = realpath(__DIR__ . '/../uploads/properties');
     if ($full && $base && strpos($full, $base) === 0 && is_file($full)) unlink($full);
 }
+
+// Only allows safe internal page names like "property.php?id=3" (blocks links to other sites)
+function safe_next($p) {
+    $p = (string)$p;
+    if ($p === '' || strlen($p) > 300) return '';
+    if (!preg_match('#^[a-zA-Z0-9_\-]+(/[a-zA-Z0-9_\-]+)\.php(\?[a-zA-Z0-9_=&%.\-])?$#', $p)) return '';
+    return $p;
+}

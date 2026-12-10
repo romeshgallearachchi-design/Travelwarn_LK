@@ -3,6 +3,8 @@ require_once 'includes/auth.php';
 
 if (is_logged_in()) { redirect(dashboard_path($_SESSION['role'])); }
 
+$next = safe_next($_GET['next'] ?? '');
+$next_qs = $next !== '' ? '?next=' . urlencode($next) : '';
 $errors = [];
 $email = '';
 
@@ -32,6 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['role'] = $u['role'];
                 $_SESSION['name'] = $u['full_name'];
                 set_flash('success', 'Welcome back, ' . $u['full_name'] . '.');
+                if ($u['role'] === 'traveller' && $next !== '') { redirect($next); }
                 redirect(dashboard_path($u['role']));
             }
         }
@@ -61,7 +64,7 @@ require_once 'includes/header.php';
                 <button type="submit" class="btn btn-primary w-100">Login</button>
             </form>
             <hr>
-            <p class="small mb-1">New traveller? <a href="<?= BASE_URL ?>register.php">Create an account</a></p>
+            <p class="small mb-1">New traveller? <a href="<?= BASE_URL ?>register.php<?= e($next_qs) ?>">Create an account</a></p>
             <p class="small mb-0">Own an accommodation? <a href="<?= BASE_URL ?>register_owner.php">Register as an owner</a></p>
         </div>
     </div>
