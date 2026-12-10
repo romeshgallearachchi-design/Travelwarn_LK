@@ -1,5 +1,5 @@
 <?php
-// The page must set $list_role ('traveller' or 'owner') before including this file
+
 require_once __DIR__ . '/auth.php';
 require_role('admin');
 
@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect($back);
 }
 
-// ----- Counts and list -----
+// Counts and list
 $total  = db_count($pdo, "SELECT COUNT(*) FROM users WHERE role = ? AND account_status <> 'removed'", [$list_role]);
 $active = db_count($pdo, "SELECT COUNT(*) FROM users WHERE role = ? AND account_status = 'active'", [$list_role]);
 $susp   = db_count($pdo, "SELECT COUNT(*) FROM users WHERE role = ? AND account_status = 'suspended'", [$list_role]);

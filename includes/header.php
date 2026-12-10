@@ -3,8 +3,8 @@ $menu = []; $unread = 0;
 if (is_logged_in()) {
     $r = $_SESSION['role'];
     $unread = db_count($pdo, 'SELECT COUNT(*) FROM notifications WHERE user_id = ? AND is_read = 0', [$_SESSION['user_id']]);
-    if ($r === 'owner')        $menu = ['owner/dashboard.php' => 'Dashboard', 'owner/properties.php' => 'My properties', 'owner/reports.php' => 'Reports'];
-    elseif ($r === 'traveller') $menu = ['traveller/reports.php' => 'Reports'];
+    if ($r === 'owner')        $menu = ['owner/dashboard.php' => 'Dashboard', 'owner/properties.php' => 'My properties', 'owner/bookings.php' => 'Bookings', 'owner/reports.php' => 'Reports'];
+    elseif ($r === 'traveller') $menu = ['traveller/bookings.php' => 'My bookings', 'traveller/reports.php' => 'Reports'];
     else                        $menu = ['admin/dashboard.php' => 'Dashboard'];
 }
 ?>

@@ -9,7 +9,7 @@ function redirect($path) {
 function dashboard_path($role) {
     if ($role === 'admin')  return 'admin/dashboard.php';
     if ($role === 'owner')  return 'owner/dashboard.php';
-    return 'index.php';   
+    return 'traveller/bookings.php';   
 }
 
 
@@ -92,7 +92,6 @@ function delete_image_file($path) {
     if ($full && $base && strpos($full, $base) === 0 && is_file($full)) unlink($full);
 }
 
-// Only allows safe internal page names like "property.php?id=3" (blocks links to other sites)
 function safe_next($p) {
     $p = (string)$p;
     if ($p === '' || strlen($p) > 300) return '';

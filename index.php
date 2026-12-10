@@ -11,7 +11,6 @@ function num_or_null($v) {
     return ($f === false || $f < 0 || $f > 10000000) ? null : (float)$f;
 }
 
-// ----- Filters -----
 $district = (isset($_GET['district']) && is_string($_GET['district']) && in_array($_GET['district'], $DISTRICTS, true)) ? $_GET['district'] : '';
 $types = array_values(array_intersect(array_keys($PROPERTY_TYPES), array_filter((array)($_GET['type'] ?? []), 'is_string')));
 $min_price = num_or_null($_GET['min_price'] ?? null);
@@ -44,7 +43,6 @@ $st = $pdo->prepare($sql);
 $st->execute($params);
 $props = $st->fetchAll();
 
-// ----- Rooms and availability -----
 $rooms_by_prop = [];
 $booked = [];
 if ($props) {
@@ -61,14 +59,14 @@ if ($props) {
 $results = [];
 foreach ($props as $p) {
     $rooms = $rooms_by_prop[$p['property_id']] ?? [];
-    if (!$rooms) continue;                       // nothing to book
+    if (!$rooms) continue;                       
     $best = null;
     foreach ($rooms as $r) {
         if ($r['room_status'] !== 'available') continue;
         if ($stay['has_dates'] && room_check($r, $booked[$r['room_type_id']] ?? 0, $stay)[0] !== 'ok') continue;
         if ($best === null || (float)$r['price_per_night'] < $best) $best = (float)$r['price_per_night'];
     }
-    if ($stay['has_dates'] && $best === null) continue;      // no availability for these dates
+    if ($stay['has_dates'] && $best === null) continue;      
     if ($min_price !== null || $max_price !== null) {
         if ($best === null) continue;
         if ($min_price !== null && $best < $min_price) continue;
@@ -94,7 +92,6 @@ if ($sort === 'price_asc' || $sort === 'price_desc') {
     });
 }
 
-// ----- Pages (10 per page) -----
 $per_page = 10;
 $total = count($results);
 $pages = max(1, (int)ceil($total / $per_page));

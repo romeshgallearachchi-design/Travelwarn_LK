@@ -34,3 +34,6 @@ function require_role($role) {
         redirect('index.php');
     }
 }
+
+require_once __DIR__ . '/booking_functions.php';
+run_booking_maintenance($pdo);
