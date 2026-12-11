@@ -1,12 +1,18 @@
 document.addEventListener('DOMContentLoaded', function () {
-    // Close success and error messages automatically after 6 seconds
     document.querySelectorAll('.alert-dismissible').forEach(function (alertBox) {
         setTimeout(function () {
             bootstrap.Alert.getOrCreateInstance(alertBox).close();
         }, 6000);
+
+    document.querySelectorAll('textarea[data-counter]').forEach(function (t) {
+        var out = document.getElementById(t.getAttribute('data-counter'));
+        function update() { out.textContent = t.value.length; }
+        t.addEventListener('input', update);
+        update();
     });
 
-    // Admin: fill the "send report message" pop-up with the chosen user
+    });
+
     var reportModal = document.getElementById('reportModal');
     if (reportModal) {
         reportModal.addEventListener('show.bs.modal', function (ev) {
@@ -16,7 +22,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Guest clicks "Reserve": the login pop-up links remember the booking page
     var loginModal = document.getElementById('loginModal');
     if (loginModal) {
         loginModal.addEventListener('show.bs.modal', function (ev) {
@@ -27,12 +32,10 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Sort box submits its form when changed
     document.querySelectorAll('[data-autosubmit]').forEach(function (el) {
         el.addEventListener('change', function () { el.form.submit(); });
     });
 
-    // Check-out must be after check-in
     document.querySelectorAll('input[name="check_in"]').forEach(function (ci) {
         var co = ci.form.querySelector('input[name="check_out"]');
         if (!co) return;
